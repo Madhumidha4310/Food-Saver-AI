@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodSaver AI - Demand Prediction & Waste Reduction</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <aside class="sidebar" aria-label="Main Navigation">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <span class="brand-text">FoodSaver <span class="brand-ai">AI</span></span>
+                <button id="sidebar-toggle-btn" class="sidebar-toggle-btn" aria-label="Toggle Sidebar Collapsed">
+                    <svg class="toggle-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+            </div>
+            <nav class="sidebar-menu">
+                <button class="menu-item active" data-target="dashboard-view" aria-label="Go to Dashboard">
+                    <svg class="menu-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                    <span>Dashboard</span>
+                </button>
+                <button class="menu-item" data-target="prediction-view" aria-label="Go to Smart Prediction">
+                    <svg class="menu-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    <span>Smart Prediction</span>
+                </button>
+                <button class="menu-item" data-target="sustainability-view" aria-label="Go to Sustainability Matrix">
+                    <svg class="menu-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+                    <span>Sustainability</span>
+                </button>
+                <button class="menu-item" data-target="analytics-view" aria-label="Go to Analytics Charts">
+                    <svg class="menu-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    <span>Advanced Analytics</span>
+                </button>
+                <button class="menu-item" data-target="feedback-view" aria-label="Go to Sentiment Feedback Analyzer">
+                    <svg class="menu-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    <span>Feedback Sentiment</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle interface color scheme">
+                    <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <span id="theme-text">Light Mode</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-body" id="main-content-scroll">
+            
+            <header class="top-header">
+                <div class="header-title-area">
+                    <h1 id="view-title">Dashboard Overview</h1>
+                    <p id="view-subtitle" class="text-muted">Real-time macro sustainability telemetry and platform optimization controls.</p>
+                </div>
+                <div class="quick-profile">
+                    <div class="pulse-indicator"></div>
+                    <span class="system-status">AI Model Active</span>
+                </div>
+            </header>
+
+            <section id="dashboard-view" class="view-section active-view">
+                <div class="hero-banner glass-card">
+                    <div class="hero-content">
+                        <h2>Predictive Food Intelligence Platform</h2>
+                        <p>Leverage deterministic predictive neural formulas and real-time variance controls to systematically drop raw material waste parameters to near-zero margins.</p>
+                        <button class="cta-btn trigger-nav" data-target="prediction-view">Launch Smart Prediction Run</button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card glass-card border-primary">
+                        <div class="stat-icon bg-primary-soft text-primary">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                        </div>
+                        <div class="stat-data">
+                            <span class="stat-label">Total Predictions</span>
+                            <h3 class="stat-counter" id="count-predictions">0</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card border-secondary">
+                        <div class="stat-icon bg-secondary-soft text-secondary">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        </div>
+                        <div class="stat-data">
+                            <span class="stat-label">Avg Waste Reduction</span>
+                            <h3 class="stat-counter" id="count-waste-reduction">0%</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card border-accent">
+                        <div class="stat-icon bg-accent-soft text-accent">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </div>
+                        <div class="stat-data">
+                            <span class="stat-label">Green Score Factor</span>
+                            <h3 class="stat-counter" id="count-green-score">0</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card border-secondary">
+                        <div class="stat-icon bg-secondary-soft text-secondary">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                        </div>
+                        <div class="stat-data">
+                            <span class="stat-label">Food Saved (KG)</span>
+                            <h3 class="stat-counter" id="count-food-saved">0</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card border-primary">
+                        <div class="stat-icon bg-primary-soft text-primary">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                        <div class="stat-data">
+                            <span class="stat-label">CO₂ Saved (KG)</span>
+                            <h3 class="stat-counter" id="count-co2-saved">0</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-card border-accent">
+                        <div class="stat-icon bg-accent-soft text-accent">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <div class="stat-data">
+                            <span class="stat-label">Donation Invocations</span>
+                            <h3 class="stat-counter" id="count-donations">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="layout-dual-row margin-top-md">
+                    <div class="glass-card flex-60">
+                        <h3>Quick Platform Insights</h3>
+                        <p class="text-muted margin-bottom-sm">Statistical run log indicators cached inside current system baseline matrix storage parameters:</p>
+                        <div class="log-item-container" id="recent-runs-log">
+                            <div class="empty-state text-center text-muted">No configuration executions logged in local instance yet. Use Smart Prediction module to compile parameters.</div>
+                        </div>
+                    </div>
+                    <div class="glass-card flex-40">
+                        <h3>Quick Performance Shortcuts</h3>
+                        <div class="shortcut-button-stack">
+                            <button class="shortcut-action-btn trigger-nav" data-target="prediction-view">
+                                <strong>Scenario Modeler</strong>
+                                <span>Configure event attributes & optimize food weight ratios.</span>
+                            </button>
+                            <button class="shortcut-action-btn trigger-nav" data-target="analytics-view">
+                                <strong>Advanced Rendering Engine</strong>
+                                <span>Inspect dynamic core canvas vector projections.</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="prediction-view" class="view-section">
+                <div class="layout-dual-row">
+                    <div class="glass-card flex-45 dynamic-form-panel">
+                        <h2 class="section-card-title">Scenario Core Variables</h2>
+                        <p class="text-muted margin-bottom-md">Select your macro target facility sector to configure dynamic localized variable inputs.</p>
+                        
+                        <form id="prediction-variables-form" onsubmit="return false;">
+                            <div class="form-group">
+                                <label for="business-type-select">Target Industry Sector Category</label>
+                                <select id="business-type-select" class="form-control" required>
+                                    <option value="hotel">Hotel / Restaurant / Permanent Canteen</option>
+                                    <option value="catering">Marriage / Private Celebration Catering</option>
+                                    <option value="festival">Festival Food Public Distribution</option>
+                                    <option value="corporate">Structured Corporate Event / Conference</option>
+                                    <option value="college">College Campus / Student Function</option>
+                                </select>
+                            </div>
+
+                            <div id="dynamic-fields-injection-zone" class="fade-in-entry"></div>
+
+                            <hr class="separator-line">
+
+                            <div class="form-group">
+                                <label for="food-event-type">Structural Menu Profile Classification</label>
+                                <select id="food-event-type" class="form-control">
+                                    <option value="mixed">Mixed Event Combo Layout (Veg & Non-Veg Multipliers)</option>
+                                    <option value="veg">Strictly Vegetarian Standard Parameters</option>
+                                    <option value="nonveg">Strictly Non-Vegetarian Standard Parameters</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="food-combo-recipe">Selected Structural Portion Menu Bundle Combo</label>
+                                <select id="food-combo-recipe" class="form-control">
+                                    <option value="south-indian">Traditional South Indian Full Meal Array Combo</option>
+                                    <option value="north-indian">Traditional North Indian Full Meal Array Combo</option>
+                                    <option value="biryani-combo">Premium Biryani Celebration Combo Bundle</option>
+                                    <option value="idli-combo">Classic Idli-Vada Light Breakfast Combo Matrix</option>
+                                    <option value="dosa-combo">Classic Live-Dosa Counter Breakfast Set</option>
+                                    <option value="pongal-combo">Traditional Pongal Tiffin Breakfast Combo</option>
+                                    <option value="chapati-combo">Standard Roti-Chapati Vegetable Curry Combo Pack</option>
+                                    <option value="festival-combo">Premium Deepavali / Festive Spiritual Feeding Pack</option>
+                                    <option value="student-combo">High-Volume Student Academic Cafeteria Layout Combo</option>
+                                    <option value="snack-combo">High-Tea Afternoon Light Snacks & Hot Beverages Set</option>
+                                </select>
+                            </div>
+
+                            <button type="button" id="execute-ai-prediction-btn" class="btn-primary w-100 font-bold margin-top-sm">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="margin-right-xs"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                Compile Optimization Projections
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="flex-55 output-display-panel">
+                        <div class="stats-grid grid-3 cols-sm-1 margin-bottom-md">
+                            <div class="glass-card stat-card accent-indicator-card">
+                                <span class="stat-label">Model Predicted Attendance</span>
+                                <h4 class="output-value-big" id="out-predicted-people">--</h4>
+                                <div class="trend-badge" id="out-demand-trend">Stable Variance</div>
+                            </div>
+                            <div class="glass-card stat-card accent-indicator-card">
+                                <span class="stat-label">Model Confidence Rating</span>
+                                <h4 class="output-value-big text-primary" id="out-confidence-pct">--</h4>
+                                <div class="progress-bar-track margin-top-xs">
+                                    <div class="progress-bar-fill bg-primary" id="out-confidence-bar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            <div class="glass-card stat-card accent-indicator-card">
+                                <span class="stat-label">Waste Structural Shrinkage Risk</span>
+                                <h4 class="output-value-big text-danger" id="out-waste-risk-label">--</h4>
+                                <div class="risk-pill" id="out-waste-risk-pill">Unknown Parameters</div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card margin-bottom-md">
+                            <h3>Optimized Weight & Portion Allocation Recommendation</h3>
+                            <p class="text-muted margin-bottom-sm">Quantities processed directly using standard volumetric preparation guidelines adjusted for demographic consumption types.</p>
+                            <div class="table-responsive-wrapper">
+                                <table class="data-table-element">
+                                    <thead>
+                                        <tr>
+                                            <th>Menu Item Component Category</th>
+                                            <th>Target Unit Volume Requirement</th>
+                                            <th>Mandatory Industrial Buffer Weight</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="out-allocation-table-body">
+                                        <tr>
+                                            <td colspan="3" class="text-center text-muted py-lg">Awaiting target system modeling execution variables input parameters...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="glass-card margin-bottom-md border-danger-soft">
+                            <h3>Volumetric Over-Preparation Waste Risk Forecast</h3>
+                            <div class="layout-dual-row align-items-center margin-top-sm">
+                                <div class="flex-40 text-center border-right-divider">
+                                    <span class="text-muted text-xs block">Estimated Net Loss Volume</span>
+                                    <h2 class="text-danger text-xl font-black" id="out-waste-mass">0 KG</h2>
+                                    <span class="text-muted text-xs block id-badge" id="out-waste-percentage-label">0% Margin</span>
+                                </div>
+                                <div class="flex-60 padding-left-sm">
+                                    <label class="text-muted text-xs block margin-bottom-xs">Volumetric Waste Risk Alert Gradient Gauge</label>
+                                    <div class="gauge-track-container">
+                                        <div class="gauge-fill-pointer" id="out-waste-gauge-fill" style="width: 0%;"></div>
+                                    </div>
+                                    <p class="text-muted text-xs margin-top-sm" id="out-waste-summary-narrative">No calculations actively logged inside the prediction system engine.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card border-secondary-soft">
+                            <h3>Smart Donation Matching & Mitigation Routing</h3>
+                            <p class="text-muted margin-bottom-md">Surplus logistical dispersion recommendation protocols mapping safely to civil relief groups:</p>
+                            <div class="grid-layout cols-2 cols-xs-1 gap-sm" id="out-donation-cards-container">
+                                <div class="empty-state text-center text-muted grid-span-all">Provide system variables to map real-time civil donation configurations.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sustainability-view" class="view-section">
+                <div class="layout-dual-row">
+                    <div class="glass-card flex-40 text-center flex-col-center">
+                        <h3>Environmental Performance Scoring Matrix</h3>
+                        <p class="text-muted margin-bottom-md">Comprehensive operational carbon and raw material sustainability metrics.</p>
+                        
+                        <div class="radial-gauge-wrapper-custom">
+                            <svg class="radial-svg-element" viewBox="0 0 100 100">
+                                <circle class="radial-track-bg" cx="50" cy="50" r="40"></circle>
+                                <circle class="radial-fill-element" id="sust-radial-circle" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+                            </svg>
+                            <div class="radial-inner-content">
+                                <span class="text-muted text-xs block uppercase">Green Score</span>
+                                <h1 class="font-black text-xxl text-secondary" id="sust-green-score-txt">0</h1>
+                                <span class="badge-pill bg-secondary text-dark text-xs font-bold" id="sust-rating-badge">Unrated</span>
+                            </div>
+                        </div>
+
+                        <div class="w-100 margin-top-md text-left padding-x-sm">
+                            <div class="progress-container-labeled margin-bottom-sm">
+                                <div class="flex-space-between text-xs margin-bottom-xs">
+                                    <span>UN SDG Goal 12 Structural Alignment Matrix</span>
+                                    <span id="sust-sdg-pct">0% Optimal</span>
+                                </div>
+                                <div class="progress-bar-track"><div class="progress-bar-fill bg-accent" id="sust-sdg-bar" style="width: 0%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card flex-60">
+                        <h3>Environmental Impact Offsets & Mitigation Register</h3>
+                        <p class="text-muted margin-bottom-md">Validated environmental calculations generated using global industrial waste-to-carbon parameters:</p>
+                        
+                        <div class="impact-rows-stack">
+                            <div class="impact-row-item">
+                                <div class="impact-row-header">
+                                    <span class="impact-title">Prevented Mass Sinks Volume</span>
+                                    <h4 class="text-secondary" id="sust-saved-mass">0 KG Saved</h4>
+                                </div>
+                                <p class="text-muted text-xs">Total bulk metrics prevented from cascading downward directly into environmental landfill collection structures.</p>
+                            </div>
+                            <div class="impact-row-item">
+                                <div class="impact-row-header">
+                                    <span class="impact-title">Atmospheric Greenhouse Equivalent Offset</span>
+                                    <h4 class="text-primary" id="sust-co2-saved">0.00 KG CO₂e</h4>
+                                </div>
+                                <p class="text-muted text-xs">Averted carbon dioxide emissions derived directly via preventing aerobic and anaerobic chemical degeneration vectors of organic mass.</p>
+                            </div>
+                            <div class="impact-row-item">
+                                <div class="impact-row-header">
+                                    <span class="impact-title">UN Sustainable Development Goals Focus</span>
+                                    <h4 class="text-accent">SDG 12.3 Compliance Tracker</h4>
+                                </div>
+                                <p class="text-muted text-xs">Direct integration pipeline targeting halving per capita planetary food waste indices along standard industrial distribution layers.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="analytics-view" class="view-section">
+                <div class="glass-card margin-bottom-md">
+                    <div class="flex-space-between align-items-center mobile-stack gap-md">
+                        <div>
+                            <h3>Pixel-Perfect Mathematical Vector Charts</h3>
+                            <p class="text-muted">Dynamic algorithmic timelines rendered directly onto raw HTML5 device-pixel Canvas contexts without external package processing blocks.</p>
+                        </div>
+                        <button class="btn-secondary text-xs" id="clear-analytics-historical-data-btn">Clear Active Session Records</button>
+                    </div>
+                </div>
+
+                <div class="grid-layout cols-2 cols-md-1 gap-md">
+                    <div class="glass-card canvas-card-container">
+                        <div class="chart-header-group">
+                            <span class="chart-tag bg-primary-soft text-primary">Dynamic Run Plot</span>
+                            <h4 class="chart-card-heading">Expected Customer Trend Analysis Matrix</h4>
+                        </div>
+                        <div class="canvas-wrapper-element">
+                            <canvas id="chart-canvas-customer" class="interactive-vector-canvas"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="glass-card canvas-card-container">
+                        <div class="chart-header-group">
+                            <span class="chart-tag bg-accent-soft text-accent">Demographic Scale</span>
+                            <h4 class="chart-card-heading">Event Attendance Realization Metrics</h4>
+                        </div>
+                        <div class="canvas-wrapper-element">
+                            <canvas id="chart-canvas-attendance" class="interactive-vector-canvas"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="glass-card canvas-card-container">
+                        <div class="chart-header-group">
+                            <span class="chart-tag bg-danger-soft text-danger">Material Loss</span>
+                            <h4 class="chart-card-heading">Volumetric Over-Preparation Waste Trends</h4>
+                        </div>
+                        <div class="canvas-wrapper-element">
+                            <canvas id="chart-canvas-waste" class="interactive-vector-canvas"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="glass-card canvas-card-container">
+                        <div class="chart-header-group">
+                            <span class="chart-tag bg-secondary-soft text-secondary">Capital Recovery</span>
+                            <h4 class="chart-card-heading">Financial Optimization Savings Ledger</h4>
+                        </div>
+                        <div class="canvas-wrapper-element">
+                            <canvas id="chart-canvas-savings" class="interactive-vector-canvas"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="glass-card canvas-card-container grid-span-all grid-md-span-1">
+                        <div class="chart-header-group">
+                            <span class="chart-tag bg-secondary-soft text-secondary">Macro Alignment</span>
+                            <h4 class="chart-card-heading">Sustainability Green Score Growth Projection</h4>
+                        </div>
+                        <div class="canvas-wrapper-element explicit-large-height">
+                            <canvas id="chart-canvas-sustainability" class="interactive-vector-canvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="feedback-view" class="view-section">
+                <div class="layout-dual-row">
+                    <div class="glass-card flex-45">
+                        <h3>Natural Language Keyword Parsing Module</h3>
+                        <p class="text-muted margin-bottom-md">Paste direct consumer survey response scripts or canteen feedback forms below to execute real-time operational quality adjustments.</p>
+                        
+                        <form id="sentiment-analysis-submission-form" onsubmit="return false;">
+                            <div class="form-group">
+                                <label for="feedback-text-area-input">Raw Text Document Feedback Payload</label>
+                                <textarea id="feedback-text-area-input" class="form-control text-area-sizing" placeholder="Type or paste user culinary feedback text here... (e.g., 'The North Indian curry was phenomenal and absolutely delicious, but the rice volume was way too much and a lot of it was wasted near the bins.')" required></textarea>
+                            </div>
+                            <button type="button" id="execute-sentiment-analysis-btn" class="btn-primary w-100 font-bold">
+                                Parse Sentiment Profile Matrix
+                            </button>
+                        </form>
+
+                        <div class="preset-box-wrapper margin-top-md">
+                            <span class="text-muted text-xs font-bold block margin-bottom-xs">Load Standard Pre-Set Benchmark Document Samples:</span>
+                            <div class="button-pill-row">
+                                <button type="button" class="pill-sample-btn" data-preset="pos">Optimal Run Sample</button>
+                                <button type="button" class="pill-sample-btn" data-preset="neg">Waste Overflow Alert Sample</button>
+                                <button type="button" class="pill-sample-btn" data-preset="neu">Nominal Maintenance Sample</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex-55">
+                        <div class="glass-card text-center margin-bottom-md">
+                            <h4>Evaluated Text Sentiment Output Profiles</h4>
+                            <div class="layout-dual-row align-items-center justify-center margin-top-md">
+                                <div class="sentiment-gauge-wrapper">
+                                    <div class="sentiment-indicator-needle" id="sent-needle-element" style="transform: rotate(0deg);"></div>
+                                </div>
+                                <div class="padding-left-md text-left">
+                                    <span class="text-muted text-xs block">Calculated Confidence Quotient Scalar</span>
+                                    <h2 id="sent-score-label" class="font-black text-xl">0.00</h2>
+                                    <div class="badge-pill bg-primary" id="sent-classification-pill">Unparsed Payload</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card border-primary-soft">
+                            <h3>Kitchen Operation Optimization Directives</h3>
+                            <p class="text-muted margin-bottom-sm">Automated mitigation guidelines generated by system keyword processing heuristics:</p>
+                            <div class="directives-stack-wrapper" id="sent-directives-injection-container">
+                                <div class="empty-state text-center text-muted">Awaiting natural language evaluation compilation sequences...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Collapsible AI Chat Widget -->
+    <div class="ai-chat-widget">
+        <button id="ai-chat-fab" class="ai-chat-fab" aria-label="Open AI Chat">
+            <div class="fab-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            </div>
+            <span class="fab-tooltip">Chat with FoodSaver AI</span>
+        </button>
+        
+        <div id="ai-chat-window" class="ai-chat-window">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="chat-avatar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="chat-title">FoodSaver AI Assistant</h4>
+                        <span class="chat-status"><span class="status-dot"></span>Online</span>
+                    </div>
+                </div>
+                <button id="ai-chat-close-btn" class="chat-close-btn" aria-label="Close Chat">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            
+            <div id="ai-chat-body" class="chat-body">
+                <div class="chat-message ai-message">
+                    Hello! I am your FoodSaver AI Assistant. How can I help you optimize food portions or understand your environmental impact metrics today?
+                </div>
+            </div>
+            
+            <div class="chat-suggestions" id="chat-suggestions">
+                <button class="chat-chip" data-question="metrics">Show My Metrics</button>
+                <button class="chat-chip" data-question="waste">How to Reduce Waste?</button>
+                <button class="chat-chip" data-question="donations">Donation Logistics</button>
+            </div>
+            
+            <div class="chat-input-area">
+                <input type="text" id="ai-chat-input" class="chat-input" placeholder="Type a message..." aria-label="Chat message text input">
+                <button id="ai-chat-send-btn" class="chat-send-btn" aria-label="Send message">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
